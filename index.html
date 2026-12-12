@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to the Olympiad</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #dbeafe;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    header p {
+      max-width: 40rem;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+    section p { color: var(--muted); }
+    .contact-list {
+      list-style: none;
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .contact-list li {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .contact-list strong {
+      min-width: 5.5rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">2027 Edition</span>
+    <h1>Welcome to the Olympiad</h1>
+    <p>Test your knowledge, solve challenging problems, and compete with talented students from around the region.</p>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About the Olympiad</h2>
+      <p>The Olympiad is an annual competition that brings together curious minds to tackle problems in mathematics, science, and logic. Participants grow their skills, meet like-minded peers, and earn recognition for their achievements. Everyone who loves a good challenge is welcome to take part.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>Have questions about registration, rules, or schedules? Get in touch with the organizing committee.</p>
+      <ul class="contact-list">
+        <li><strong>Email</strong> <a href="mailto:info@olympiad.example">info@olympiad.example</a></li>
+        <li><strong>Phone</strong> <span>+1 (555) 123-4567</span></li>
+        <li><strong>Address</strong> <span>123 Academy Street, Your City</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2027 Olympiad Organizing Committee
+  </footer>
+</body>
+</html>
