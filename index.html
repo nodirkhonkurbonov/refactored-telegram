@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>KHANZ Family</title>
-  <meta name="description" content="The home page of the KHANZ Family.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236f5aa8'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="KHANZ Family: family stories, fun and adventures.">
+  <link rel="icon" href="assets/avatar.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --lav: #6f5aa8;
@@ -17,186 +17,155 @@
       --lav-soft: #efeaf8;
       --warm: #e48a5a;
       --warm-soft: #fbeee6;
-      --ink: #2c2540;
-      --muted: #645d75;
-      --line: #e6e0f0;
-      --shadow: 0 16px 40px rgba(60, 40, 100, 0.12);
+      --ink: #221c33;
+      --muted: #655e76;
+      --line: #e8e3f1;
+      --shadow: 0 14px 34px rgba(60, 40, 100, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
     body {
-      font: 17px/1.65 "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font: 16px/1.6 "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       background: #fff;
       overflow-x: clip;
     }
-    a { color: inherit; }
+    a { color: inherit; text-decoration: none; }
     h1, h2, h3, .logo { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; line-height: 1.1; }
-    .wrap { width: min(1180px, 100% - 2.5rem); margin: 0 auto; }
+    .wrap { width: min(1240px, 100% - 2rem); margin: 0 auto; }
 
-    .notice {
-      background: var(--lav-soft);
-      color: var(--lav-dark);
-      text-align: center;
-      font-size: 0.875rem;
-      padding: 0.55rem 1rem;
+    .notice { background: var(--lav-soft); color: var(--lav-dark); text-align: center; font-size: 0.85rem; padding: 0.5rem 1rem; }
+    .notice a { text-decoration: underline; }
+
+    /* Top bar */
+    .top { padding: 0.9rem 0; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: 0.55rem; font-size: 1.45rem; color: var(--lav-dark); }
+    .logo b { color: var(--warm); font-weight: 700; }
+    .logo svg { width: 34px; height: 34px; flex: none; }
+    .mail { font-weight: 700; color: var(--lav-dark); font-size: 0.95rem; }
+    .mail:hover { color: var(--lav); }
+
+    /* Banner */
+    .banner {
+      aspect-ratio: 1546 / 423;
+      border-radius: 18px;
+      background: url("youtube/khanz-family-banner.jpg") center / 150% auto no-repeat, var(--lav);
+      box-shadow: var(--shadow);
     }
 
-    nav { padding: 1.1rem 0; }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .logo { display: flex; align-items: center; gap: 0.6rem; font-size: 1.55rem; text-decoration: none; color: var(--lav-dark); }
-    .logo b { color: var(--warm); font-weight: 700; }
-    .logo svg { width: 38px; height: 38px; flex: none; }
-    nav ul { list-style: none; display: flex; gap: 1.75rem; font-weight: 600; }
-    nav ul a { text-decoration: none; }
-    nav ul a:hover { color: var(--lav); }
-
+    /* Channel header */
+    .channel { display: flex; gap: 1.75rem; align-items: center; padding: 1.75rem 0 1.25rem; }
+    .avatar {
+      width: 160px; height: 160px; flex: none;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 0 0 3px var(--lav), var(--shadow);
+    }
+    .channel h1 { font-size: clamp(2rem, 5vw, 3rem); color: var(--ink); }
+    .meta { color: var(--muted); font-weight: 700; margin: 0.35rem 0; }
+    .desc { color: var(--muted); max-width: 40rem; }
+    .links { margin-top: 0.4rem; font-weight: 700; color: var(--lav-dark); display: flex; gap: 1rem; flex-wrap: wrap; }
+    .links a { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .links a:hover { color: var(--lav); }
+    .links svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
     .btn {
-      display: inline-block;
-      background: var(--lav);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 46px;
+      background: var(--ink);
       color: #fff;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 0.85rem 1.6rem;
+      font-weight: 800;
+      padding: 0.7rem 1.6rem;
       border-radius: 999px;
       transition: background 0.2s, transform 0.2s;
     }
-    .btn:hover { background: var(--lav-dark); transform: translateY(-2px); }
-    .btn.ghost { background: transparent; color: var(--lav-dark); border: 2px solid var(--lav); }
-    .btn.ghost:hover { background: var(--lav-soft); }
+    .btn:hover { background: var(--lav-dark); transform: translateY(-1px); }
+    .btn.soft { background: var(--lav-soft); color: var(--lav-dark); }
+    .btn.soft:hover { background: #e2daf3; }
+    .soon { font-size: 0.85rem; color: var(--muted); }
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(180deg, #fff 0%, var(--lav-soft) 100%);
-      padding: 2.5rem 0 4.5rem;
-    }
-    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
-    .tag {
-      display: inline-block;
-      background: var(--warm-soft);
-      color: #a4512a;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.35rem 1rem;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); color: var(--lav-dark); margin-bottom: 1.25rem; }
-    .hero h1 span { display: block; color: var(--ink); }
-    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 32rem; margin-bottom: 2rem; }
-    .actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .photo {
-      position: relative;
-      justify-self: center;
-      width: min(440px, 100%);
-    }
-    .photo::before {
-      content: "";
-      position: absolute;
-      inset: 1.5rem -1.5rem -1.5rem 1.5rem;
-      background: var(--warm-soft);
-      border-radius: 32px;
-      z-index: 0;
-    }
-    .photo img {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-    }
+    /* Tabs */
+    .tabs { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .tabs ul { list-style: none; display: flex; gap: 2rem; overflow-x: auto; scrollbar-width: none; }
+    .tabs a { display: block; padding: 0.95rem 0; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; }
+    .tabs a:hover, .tabs a.on { color: var(--ink); border-color: var(--ink); }
 
     /* Sections */
-    section { padding: 5.5rem 0; }
-    h2 { font-size: clamp(2rem, 4vw, 2.75rem); color: var(--lav-dark); margin-bottom: 1rem; }
-    .lead { color: var(--muted); font-size: 1.1rem; max-width: 40rem; }
-    .center { text-align: center; }
-    .center .lead { margin: 0 auto; }
+    section { padding: 2.75rem 0; }
+    h2 { font-size: 1.75rem; margin-bottom: 1.25rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+    h2 small { font-family: "Nunito", sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
+    .ep .thumb { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--lav-soft); }
+    .ep img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+    .ep:hover img { transform: scale(1.04); }
+    .ep .badge {
+      position: absolute; right: 8px; bottom: 8px;
+      background: rgba(34, 28, 51, 0.82); color: #fff;
+      font-size: 0.78rem; font-weight: 800;
+      padding: 0.15rem 0.55rem; border-radius: 6px;
     }
-    .card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 2rem 1.75rem;
-      text-align: left;
-      box-shadow: 0 8px 24px rgba(60, 40, 100, 0.05);
-    }
-    .card .ico {
-      width: 56px; height: 56px;
-      border-radius: 18px;
+    .ep .play {
+      position: absolute; inset: 0; margin: auto;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: rgba(255,255,255,0.9);
       display: grid; place-items: center;
-      background: var(--lav-soft);
-      margin-bottom: 1.1rem;
+      opacity: 0; transition: opacity 0.2s;
     }
-    .card:nth-child(2) .ico { background: var(--warm-soft); }
-    .card .ico svg { width: 28px; height: 28px; fill: none; stroke: var(--lav); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .card:nth-child(2) .ico svg { stroke: var(--warm); }
-    .card h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
-    .card p { color: var(--muted); }
+    .ep:hover .play { opacity: 1; }
+    .ep .play svg { width: 22px; height: 22px; fill: var(--lav); margin-left: 3px; }
+    .ep h3 { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 1.02rem; line-height: 1.35; margin: 0.7rem 0 0.2rem; }
+    .ep p { color: var(--muted); font-size: 0.88rem; }
 
-    /* Contact */
-    .contact { background: var(--lav); color: #fff; }
-    .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
-    .contact h2 { color: #fff; }
-    .contact .lead { color: #e9e3f7; }
-    .contact-box {
-      background: #fff;
-      color: var(--ink);
-      border-radius: 24px;
-      padding: 2rem;
-      display: grid;
-      gap: 1.25rem;
-      box-shadow: var(--shadow);
-    }
-    .row { display: flex; align-items: center; gap: 1rem; }
-    .row .ico {
-      width: 52px; height: 52px; flex: none;
-      border-radius: 50%;
-      background: var(--lav-soft);
-      display: grid; place-items: center;
-    }
-    .row .ico svg { width: 24px; height: 24px; fill: none; stroke: var(--lav); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .row small { display: block; color: var(--muted); font-size: 0.85rem; }
-    .row a { font-weight: 700; font-size: 1.15rem; text-decoration: none; overflow-wrap: anywhere; }
+    .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2.5rem; align-items: center; background: var(--lav-soft); border-radius: 22px; padding: 2rem; }
+    .about img { width: 100%; height: auto; max-width: 340px; justify-self: center; border-radius: 16px; display: block; box-shadow: var(--shadow); }
+    .about h2 { font-size: 2rem; color: var(--lav-dark); }
+    .about p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1rem; }
+    .chips { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .chips span { background: #fff; color: var(--lav-dark); font-weight: 700; padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.9rem; }
+
+    .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; background: var(--lav); color: #fff; border-radius: 22px; padding: 2.25rem; }
+    .contact h2 { color: #fff; font-size: 2rem; margin-bottom: 0.5rem; }
+    .contact p { color: #ebe5f8; }
+    .card { background: #fff; color: var(--ink); border-radius: 18px; padding: 1.5rem; display: grid; gap: 1rem; }
+    .row { display: flex; align-items: center; gap: 0.9rem; }
+    .row .ico { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--lav-soft); display: grid; place-items: center; }
+    .row .ico svg { width: 22px; height: 22px; fill: none; stroke: var(--lav); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .row small { display: block; color: var(--muted); font-size: 0.82rem; }
+    .row a { font-weight: 800; font-size: 1.08rem; overflow-wrap: anywhere; }
     .row a:hover { color: var(--lav); }
 
-    footer { background: var(--ink); color: #cfc8de; padding: 2.5rem 0; }
+    footer { margin-top: 2.5rem; background: var(--ink); color: #cfc8de; padding: 2rem 0; }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    footer .logo { color: #fff; font-size: 1.35rem; }
-    footer .logo svg { width: 32px; height: 32px; }
-    footer a { text-decoration: none; }
+    footer .logo { color: #fff; font-size: 1.3rem; }
+    footer .logo svg { width: 30px; height: 30px; }
     footer a:hover { color: #fff; }
 
-    @media (max-width: 900px) {
-      .hero .wrap, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
-      .hero { text-align: center; }
-      .hero p { margin-left: auto; margin-right: auto; }
-      .actions { justify-content: center; }
-      .cards { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about, .contact { grid-template-columns: minmax(0, 1fr); }
     }
-    @media (max-width: 600px) {
-      nav ul { display: none; }
-      section { padding: 4rem 0; }
-      .photo::before { inset: 1rem -0.75rem -1rem 0.75rem; }
+    @media (max-width: 640px) {
+      .top .mail { display: none; }
+      .banner { border-radius: 12px; }
+      .channel { flex-direction: column; text-align: center; gap: 1rem; padding-top: 1.25rem; }
+      .avatar { width: 112px; height: 112px; }
+      .links, .actions { justify-content: center; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .about, .contact { padding: 1.5rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      .btn, .ep img { transition: none; }
     }
   </style>
 </head>
 <body>
   <div class="notice">Practice page – visit <a href="https://www.khanzfamily.com">www.khanzfamily.com</a> for the official website</div>
 
-  <nav>
+  <div class="top">
     <div class="wrap">
       <a href="#" class="logo">
         <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -205,72 +174,123 @@
         </svg>
         <span>KHANZ <b>Family</b></span>
       </a>
+      <a class="mail" href="mailto:info@khanzfamily.com">info@khanzfamily.com</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="banner" role="img" aria-label="KHANZ Family banner: family stories, fun and adventures"></div>
+
+    <div class="channel">
+      <img class="avatar" src="assets/avatar.jpg" width="400" height="400" alt="The KHANZ Family">
+      <div>
+        <h1>KHANZ Family</h1>
+        <p class="meta">www.khanzfamily.com</p>
+        <p class="desc">Family stories, fun and adventures. Join our family for cozy moments, big smiles and lots of love.</p>
+        <div class="links">
+          <a href="https://www.khanzfamily.com">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            khanzfamily.com
+          </a>
+          <a href="mailto:info@khanzfamily.com">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            info@khanzfamily.com
+          </a>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#contact">Subscribe</a>
+          <a class="btn soft" href="#episodes">Watch episodes</a>
+          <span class="soon">YouTube channel coming soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <div class="wrap">
       <ul>
+        <li><a href="#" class="on">Home</a></li>
+        <li><a href="#episodes">Episodes</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="wrap">
-      <div>
-        <span class="tag">Welcome home</span>
-        <h1>Hello from<span>the KHANZ Family</span></h1>
-        <p>Welcome to our little corner of the internet. This is where we share our news, our moments and our love with family and friends near and far.</p>
-        <div class="actions">
-          <a href="#about" class="btn">Meet our family</a>
-          <a href="#contact" class="btn ghost">Say hello</a>
-        </div>
+  <main class="wrap">
+    <section id="episodes">
+      <h2>Episodes <small>Coming soon</small></h2>
+      <div class="grid">
+        <a class="ep" href="#contact">
+          <div class="thumb">
+            <img src="assets/ep1.jpg" width="960" height="540" alt="The KHANZ Family waving hello" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+            <span class="badge">Coming soon</span>
+          </div>
+          <h3>Meet the KHANZ Family</h3>
+          <p>KHANZ Family · Episode 1</p>
+        </a>
+        <a class="ep" href="#contact">
+          <div class="thumb">
+            <img src="assets/ep2.jpg" width="960" height="540" alt="The youngest KHANZ smiling" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+            <span class="badge">Coming soon</span>
+          </div>
+          <h3>Little Brother's Big Day</h3>
+          <p>KHANZ Family · Episode 2</p>
+        </a>
+        <a class="ep" href="#contact">
+          <div class="thumb">
+            <img src="assets/ep3.jpg" width="960" height="540" alt="The older KHANZ brother smiling" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+            <span class="badge">Coming soon</span>
+          </div>
+          <h3>Big Brother Helps Out</h3>
+          <p>KHANZ Family · Episode 3</p>
+        </a>
+        <a class="ep" href="#contact">
+          <div class="thumb">
+            <img src="assets/ep4.jpg" width="960" height="540" alt="Mom and Dad KHANZ waving" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+            <span class="badge">Coming soon</span>
+          </div>
+          <h3>Story Time with Mom and Dad</h3>
+          <p>KHANZ Family · Episode 4</p>
+        </a>
       </div>
-      <div class="photo">
-        <img src="assets/family.jpg" width="800" height="1304" alt="Illustration of the KHANZ Family waving together in their living room">
-      </div>
-    </div>
-  </header>
+    </section>
 
-  <section id="about" class="center">
-    <div class="wrap">
-      <h2>About our family</h2>
-      <p class="lead">We are a close and cheerful family who love spending time together at home: reading, playing and making memories one day at a time.</p>
-      <div class="cards">
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
-          <h3>Home</h3>
-          <p>Cozy evenings, shared meals and a living room full of laughter.</p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></div>
-          <h3>Love</h3>
-          <p>Looking after each other and growing together as a family.</p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
-          <h3>Stories</h3>
-          <p>Books, adventures and the little moments we never want to forget.</p>
+    <section id="about">
+      <div class="about">
+        <img src="assets/family.jpg" width="800" height="1304" alt="The KHANZ Family together in their living room" loading="lazy">
+        <div>
+          <h2>About the KHANZ Family</h2>
+          <p>We are a close and cheerful family who love spending time together at home: reading, playing and making memories one day at a time.</p>
+          <p>Here we share our family stories, fun and adventures with friends and families everywhere.</p>
+          <div class="chips"><span>Family</span><span>Stories</span><span>Fun</span><span>Adventures</span></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div>
-        <h2>Get in touch</h2>
-        <p class="lead">We would love to hear from you. Send us a message any time.</p>
-      </div>
-      <div class="contact-box">
-        <div class="row">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-          <div><small>Email</small><a href="mailto:info@khanzfamily.com">info@khanzfamily.com</a></div>
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p>Want to know when our first episode is out? Send us a message and we will let you know.</p>
         </div>
-        <div class="row">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-          <div><small>Website</small><a href="https://www.khanzfamily.com">www.khanzfamily.com</a></div>
+        <div class="card">
+          <div class="row">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <div><small>Email</small><a href="mailto:info@khanzfamily.com">info@khanzfamily.com</a></div>
+          </div>
+          <div class="row">
+            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+            <div><small>Website</small><a href="https://www.khanzfamily.com">www.khanzfamily.com</a></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
     <div class="wrap">
