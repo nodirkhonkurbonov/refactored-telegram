@@ -137,11 +137,90 @@
     .row a { font-weight: 800; font-size: 1.08rem; overflow-wrap: anywhere; }
     .row a:hover { color: var(--lav); }
 
-    footer { margin-top: 2.5rem; background: var(--ink); color: #cfc8de; padding: 2rem 0; }
+    footer { margin-top: 2.5rem; background: var(--ink); color: #cfc8de; padding: 2rem 0 6rem; }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
     footer .logo { color: #fff; font-size: 1.3rem; }
     footer .logo svg { width: 30px; height: 30px; }
     footer a:hover { color: #fff; }
+
+
+    /* Menu button + drawer */
+    .menu-btn {
+      width: 44px; height: 44px; flex: none;
+      display: grid; place-items: center;
+      border: 0; border-radius: 12px;
+      background: var(--lav-soft); color: var(--lav-dark);
+      cursor: pointer;
+    }
+    .menu-btn:hover { background: #e2daf3; }
+    .menu-btn svg, .drawer-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+    .top .left { display: flex; align-items: center; gap: 0.85rem; }
+    .overlay {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(34, 28, 51, 0.45);
+      opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s;
+    }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 50;
+      width: min(340px, 86vw);
+      background: #fff;
+      box-shadow: 10px 0 40px rgba(34, 28, 51, 0.18);
+      transform: translateX(-102%);
+      visibility: hidden;
+      transition: transform 0.3s ease, visibility 0.3s;
+      display: flex; flex-direction: column;
+      overflow-y: auto;
+    }
+    body.menu-open .drawer { transform: none; visibility: visible; }
+    body.menu-open .overlay { opacity: 1; visibility: visible; }
+    body.menu-open { overflow: hidden; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+    .drawer-close { width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+    .drawer-close:hover { background: var(--lav-soft); }
+    .search { display: flex; margin: 1.25rem; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .search:focus-within { border-color: var(--lav); }
+    .search input { flex: 1; border: 0; padding: 0.75rem 0.9rem; font: inherit; font-size: 16px; color: var(--ink); outline: none; }
+    .search button { width: 52px; border: 0; background: var(--lav); color: #fff; cursor: pointer; display: grid; place-items: center; }
+    .search button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+    .drawer nav ul { list-style: none; }
+    .drawer nav a {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; font-size: 0.95rem;
+    }
+    .drawer nav a:hover { background: var(--lav-soft); color: var(--lav-dark); }
+    .drawer nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .drawer .follow { padding: 1.25rem; }
+    .drawer .follow p { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+    .social { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .social a {
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--lav-soft); color: var(--lav-dark);
+      transition: background 0.2s, color 0.2s;
+    }
+    .social a:hover { background: var(--lav); color: #fff; }
+    .social svg { width: 18px; height: 18px; fill: currentColor; }
+    .social a.soon { opacity: 0.5; cursor: default; }
+    .social a.soon:hover { background: var(--lav-soft); color: var(--lav-dark); }
+    footer .social a { background: rgba(255,255,255,0.08); color: #fff; }
+    footer .social a.soon:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .no-results { display: none; color: var(--muted); font-weight: 700; padding: 1rem 0; }
+    .ep.hidden { display: none; }
+
+    /* Chat button */
+    .chat {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--warm); color: #fff;
+      display: grid; place-items: center;
+      box-shadow: 0 10px 28px rgba(228, 138, 90, 0.45);
+      transition: transform 0.2s;
+    }
+    .chat:hover { transform: scale(1.06); }
+    .chat svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     @media (max-width: 1000px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -158,7 +237,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn, .ep img { transition: none; }
+      .btn, .ep img, .drawer, .overlay, .chat, .social a { transition: none; }
     }
   </style>
 </head>
@@ -167,6 +246,10 @@
 
   <div class="top">
     <div class="wrap">
+      <div class="left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <a href="#" class="logo">
         <svg viewBox="0 0 40 40" aria-hidden="true">
           <path d="M4 19L20 5l16 14v15a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#6f5aa8"/>
@@ -174,9 +257,48 @@
         </svg>
         <span>KHANZ <b>Family</b></span>
       </a>
+      </div>
       <a class="mail" href="mailto:info@khanzfamily.com">info@khanzfamily.com</a>
     </div>
   </div>
+
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu">
+    <div class="drawer-head">
+      <span class="logo">KHANZ <b>Family</b></span>
+      <button class="drawer-close" id="closeBtn" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Search episodes..." aria-label="Search episodes">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+    </form>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#episodes">Episodes</a></li>
+        <li><a href="#contact">Contact us</a></li>
+        <li><a href="mailto:info@khanzfamily.com?subject=Newsletter%20sign-up&amp;body=Please%20add%20me%20to%20the%20KHANZ%20Family%20newsletter.">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Newsletter
+        </a></li>
+      </ul>
+    </nav>
+    <div class="follow">
+      <ul class="social in-drawer">
+        <li><a class="soon" href="#" aria-label="YouTube (coming soon)" title="YouTube – coming soon"><svg aria-hidden="true" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="Facebook (coming soon)" title="Facebook – coming soon"><svg aria-hidden="true" viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="Instagram (coming soon)" title="Instagram – coming soon"><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="Threads (coming soon)" title="Threads – coming soon"><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="X (coming soon)" title="X – coming soon"><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="LinkedIn (coming soon)" title="LinkedIn – coming soon"><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="WhatsApp (coming soon)" title="WhatsApp – coming soon"><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a></li>
+      </ul>
+      <p>Our social media pages are coming soon.</p>
+    </div>
+  </aside>
 
   <div class="wrap">
     <div class="banner" role="img" aria-label="KHANZ Family banner: family stories, fun and adventures"></div>
@@ -258,6 +380,7 @@
           <p>KHANZ Family · Episode 4</p>
         </a>
       </div>
+      <p class="no-results" id="noResults">No episodes found. Try another word.</p>
     </section>
 
     <section id="about">
@@ -301,8 +424,60 @@
         </svg>
         <span>KHANZ Family</span>
       </a>
+      <ul class="social in-footer">
+        <li><a class="soon" href="#" aria-label="YouTube (coming soon)" title="YouTube – coming soon"><svg aria-hidden="true" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="Facebook (coming soon)" title="Facebook – coming soon"><svg aria-hidden="true" viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="Instagram (coming soon)" title="Instagram – coming soon"><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="Threads (coming soon)" title="Threads – coming soon"><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="X (coming soon)" title="X – coming soon"><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="LinkedIn (coming soon)" title="LinkedIn – coming soon"><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></li>
+        <li><a class="soon" href="#" aria-label="WhatsApp (coming soon)" title="WhatsApp – coming soon"><svg aria-hidden="true" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a></li>
+      </ul>
       <span>&copy; 2026 KHANZ Family · <a href="mailto:info@khanzfamily.com">info@khanzfamily.com</a></span>
     </div>
   </footer>
+
+  <a class="chat" href="mailto:info@khanzfamily.com" aria-label="Message us by email">
+    <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+  </a>
+
+  <script>
+  {
+    const body = document.body;
+    const btn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const overlay = document.getElementById('overlay');
+    const drawer = document.getElementById('drawer');
+    const open = () => { body.classList.add('menu-open'); btn.setAttribute('aria-expanded', 'true'); closeBtn.focus(); };
+    const close = () => { body.classList.remove('menu-open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', open);
+    closeBtn.addEventListener('click', () => { close(); btn.focus(); });
+    overlay.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && body.classList.contains('menu-open')) { close(); btn.focus(); } });
+    drawer.querySelectorAll('nav a').forEach(a => a.addEventListener('click', close));
+    document.querySelectorAll('.social a.soon').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+    const eps = [...document.querySelectorAll('.ep')];
+    const noResults = document.getElementById('noResults');
+    const input = document.getElementById('searchInput');
+    const filter = q => {
+      q = q.trim().toLowerCase();
+      let shown = 0;
+      eps.forEach(ep => {
+        const hit = !q || ep.textContent.toLowerCase().includes(q);
+        ep.classList.toggle('hidden', !hit);
+        if (hit) shown++;
+      });
+      noResults.style.display = shown ? 'none' : 'block';
+    };
+    input.addEventListener('input', () => filter(input.value));
+    document.getElementById('searchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      filter(input.value);
+      close();
+      document.getElementById('episodes').scrollIntoView();
+    });
+  }
+  </script>
 </body>
 </html>
